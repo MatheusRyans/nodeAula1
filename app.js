@@ -22,7 +22,7 @@ const connection = mysql.createConnection({
 
 connection.connect(err=>{
     if (err){
-        console.error('Erro ao conectar ao MySQL:', err.menssage);
+        console.error('Erro ao conectar ao MySQL:', err.message);
         return;
     }
     console.log('Conexão com MySQL estabelecida com sucesso!')
@@ -30,14 +30,14 @@ connection.connect(err=>{
 
 // Rota Principal(Página do formulario)
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'))
+    res.sendFile(path.join(__dirname, 'index.html'))
 })
 
 //Rota para receber o POST do formulário
 //aqui eu faço o caminho que os dados do formulario vão percorrer até o SQL
 app.post('/salvar', (req,res)=>{
     const { nome, email, telefone } = req.body; //HTML
-    const sql = 'INSERT INTO contatos (nome, email, telefone) VALUES (?, ?, ?)'; //SQL
+    const sql = 'INSERT INTO usuarios (nome, email, telefone) VALUES (?, ?, ?)'; //SQL
     connection.query(sql,[nome, email, telefone], (err)=>{
         if (err) {
             console.error('Erro ao inserir dados:', err.message);
