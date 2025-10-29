@@ -10,7 +10,6 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 
-
 const mysql = require('mysql2');
 
 //conexão com o banco de dados
@@ -28,3 +27,25 @@ connection.connect(err=>{
     }
     console.log('Conexão com MySQL estabelecida com sucesso!')
 });
+
+// Rota Principal(Página do formulario)
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'))
+})
+
+//Rota para receber o POST do formulário
+//aqui eu faço o caminho que os dados do formulario vão percorrer até o SQL
+app.post('/salvar', (req,res)=>{
+    const { nome, email, telefone } = req.body; //HTML
+    const sql = 'INSERT INTO contatos (nome, email, telefone) VALUES (?, ?, ?)'; //SQL
+    connection.query(sql,[nome, email, telefone], (err)=>{
+        if (err) {
+            console.error('Erro ao inserir dados:', err.message);
+            return res.send('❌ Erro ao salvar no banco');
+        }
+        res.send('✅ Dados salvos com sucesso!');
+    });
+});
+
+//inicia o servidor 
+app.listen(3000, ()=> console.log('Servidor rodando em http://localhost:3000'));
